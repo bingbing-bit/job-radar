@@ -1,0 +1,10 @@
+{
+  "major": "cs",
+  "major_label": "计算机 / 软件 / AI",
+  "directions": ["bigtech", "soe", "guokao", "shengkao", "rencai"],
+  "channel": "wecom",
+  "freq": "weekly",
+  "min_score": 0.6,
+  "city": [],
+  "exclude_companies": []
+}

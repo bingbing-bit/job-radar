@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>招聘情报小助手 · 1.0</title>
+<style>
+  :root{--bg:#0b1220;--card:#152039;--line:#26365a;--txt:#e8eefc;--sub:#9fb0d0;--muted:#7186ad;--cyan:#38e0d0;--blue:#5b9dff;--amber:#ffc46b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#0b1220,#0e1830);color:var(--txt);line-height:1.6;padding:0 0 60px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  .hero{padding:44px 0 20px}
+  .badge{display:inline-block;font-size:12px;color:var(--cyan);border:1px solid rgba(56,224,208,.35);background:rgba(56,224,208,.07);padding:5px 14px;border-radius:100px}
+  h1{font-size:30px;margin:14px 0 8px} h1 .g{color:var(--cyan)}
+  .lead{color:var(--sub);font-size:13px}
+  .meta{margin-top:14px;font-size:12px;color:var(--muted)}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 8px}
+  .chip{font-size:12px;background:var(--card);border:1px solid var(--line);padding:7px 14px;border-radius:9px;color:var(--sub)}
+  .chip b{color:var(--cyan)}
+  .group{margin-top:26px}
+  .gtitle{font-size:17px;font-weight:700;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--cyan)}
+  .job{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px 18px;margin-bottom:11px;display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+  .job:hover{border-color:var(--blue)}
+  .jc{min-width:0}
+  .jt{font-size:15px;font-weight:700;margin-bottom:5px}
+  .jt a{color:var(--txt);text-decoration:none} .jt a:hover{color:var(--cyan)}
+  .jm{font-size:12px;color:var(--sub)}
+  .score{flex:none;font-size:14px;font-weight:800;padding:5px 12px;border-radius:9px}
+  .s-high{color:#d93838;background:#fff0f0} .s-mid{color:#2b7de9;background:#eaf3ff} .s-low{color:#1a9d5a;background:#eafaf1}
+  .empty{background:var(--card);border:1px dashed var(--line);border-radius:13px;padding:40px;text-align:center;color:var(--muted);font-size:13px}
+  footer{margin-top:40px;text-align:center;color:var(--muted);font-size:11px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="badge">LIVE · 每周自动更新</span>
+    <h1>招聘情报<span class="g">小助手</span> 1.0</h1>
+    <p class="lead">按你的专业与关注方向，自动巡航官方招聘渠道，筛选匹配岗位。每周一更新，并同步推送到企业微信。</p>
+    <div class="meta" id="meta">数据加载中…</div>
+  </div>
+
+  <div class="toolbar" id="toolbar"></div>
+
+  <div id="content"></div>
+
+  <footer>岗位信息以官方渠道实时发布为准 · 投递前请核对 · 由 GitHub Actions 自动生成</footer>
+</div>
+
+<script>
+const CFG_PATH = '../config.json';
+const DATA_PATH = '../data/jobs.json';
+
+async function loadJSON(p){
+  const r = await fetch(p, {cache:'no-store'});
+  if(!r.ok) throw new Error(p + ' HTTP ' + r.status);
+  return r.json();
+}
+
+function groupOf(s){ return s>=0.85 ? 'high' : (s>=0.70 ? 'mid' : 'low'); }
+
+function render(){
+  Promise.all([loadJSON(CFG_PATH), loadJSON(DATA_PATH)]).then(([cfg,data])=>{
+    document.getElementById('meta').textContent =
+      '最近更新：' + (data.updated_at||'未知') + ' · 匹配岗位 ' + (data.count||0) + ' 个';
+    const dirMap={bigtech:'互联网大厂',soe:'央国企',foreign:'外企',startup:'创业公司',institution:'事业编/高校',guokao:'国考/选调',shengkao:'省考/事业单位',rencai:'人才引进'};
+    document.getElementById('toolbar').innerHTML =
+      '<span class="chip">专业 <b>'+(cfg.major_label||cfg.major)+'</b></span>'+
+      '<span class="chip">方向 <b>'+(cfg.directions||[]).map(d=>dirMap[d]||d).join(' + ')+'</b></span>'+
+      '<span class="chip">推送 <b>企业微信 · 每周一</b></span>';
+
+    const jobs = data.jobs||[];
+    const box = document.getElementById('content');
+    if(!jobs.length){ box.innerHTML='<div class="empty">暂无匹配岗位。定时任务运行后将在此显示。</div>'; return; }
+
+    const groups=[['high','🎯 高匹配'],['mid','📋 值得关注'],['low','👀 其他']];
+    let html='';
+    groups.forEach(([key,label])=>{
+      const arr=jobs.filter(j=>groupOf(j.score)===key);
+      if(!arr.length) return;
+      html+='<div class="group"><div class="gtitle">'+label+' · '+arr.length+'</div>';
+      arr.forEach(j=>{
+        html+='<div class="job"><div class="jc">'+
+          '<div class="jt"><a href="'+j.url+'" target="_blank" rel="noopener">'+j.company+' · '+j.title+'</a></div>'+
+          '<div class="jm">来源：'+(dirMap[j.direction]||j.direction)+' · 发布于 '+(j.fetched_at||'').slice(0,10)+'</div>'+
+          '</div><span class="score s-'+key+'">'+j.score+'</span></div>';
+      });
+      html+='</div>';
+    });
+    box.innerHTML=html;
+  }).catch(e=>{
+    document.getElementById('content').innerHTML='<div class="empty">数据加载失败：'+e.message+'<br>请通过 HTTP 服务或 GitHub Pages 访问本页面。</div>';
+  });
+}
+render();
+</script>
+</body>
+</html>

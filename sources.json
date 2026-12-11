@@ -1,0 +1,31 @@
+{
+  "bigtech": [
+    { "name": "腾讯校招", "url": "https://join.qq.com", "hints": ["招聘", "校招", "岗位"] },
+    { "name": "字节跳动招聘", "url": "https://jobs.bytedance.com/campus", "hints": ["招聘", "校招", "岗位"] },
+    { "name": "华为招聘", "url": "https://career.huawei.com", "hints": ["招聘", "岗位", "校招"] }
+  ],
+  "soe": [
+    { "name": "国聘", "url": "https://www.iguopin.com", "hints": ["招聘", "公告", "岗位"] },
+    { "name": "国资央企招聘平台", "url": "https://cujiuye.iguopin.com", "hints": ["招聘", "公告"] },
+    { "name": "国务院国资委-人事招聘", "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html", "hints": ["招聘", "公告"] }
+  ],
+  "guokao": [
+    { "name": "国家公务员局", "url": "http://www.scs.gov.cn", "hints": ["招录", "公务员", "公告"] }
+  ],
+  "shengkao": [
+    { "name": "中国公共招聘网", "url": "http://job.mohrss.gov.cn", "hints": ["招聘", "事业单位", "公告"] }
+  ],
+  "rencai": [
+    { "name": "高校人才网", "url": "https://www.gaoxiaojob.com", "hints": ["人才", "引进", "招聘"] },
+    { "name": "中国博士后网", "url": "https://www.chinapostdoctor.org.cn", "hints": ["博士后", "招收", "招聘"] }
+  ],
+  "foreign": [
+    { "name": "外企招聘（示例占位）", "url": "", "hints": ["招聘", "校招"] }
+  ],
+  "startup": [
+    { "name": "创业公司（示例占位）", "url": "", "hints": ["招聘", "内推"] }
+  ],
+  "institution": [
+    { "name": "中国公共招聘网-事业单位", "url": "http://job.mohrss.gov.cn", "hints": ["事业单位", "招聘", "公告"] }
+  ]
+}
