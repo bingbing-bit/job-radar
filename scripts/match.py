@@ -2,13 +2,13 @@
 # -*- coding: utf-8 -*-
 """
 匹配引擎（通用版）：
-- 按专业 + 学历 + 关注企业三维度加权评分
-- 用指纹去重，只保留新增
+- 按「专业 + 学历 + 关注企业」三维度对候选岗位加权评分
+- 先过报名时限（过期不推），再用指纹去重，只保留新增
 - 达到阈值的岗位写入 data/jobs.json
 
 评分模型（权重随配置自适应）：
-  选定关注企业时：0.40方向 + 0.25技能 + 0.20学历 + 0.10企业 + 0.05时效
-  未选关注企业时：0.45方向 + 0.30技能 + 0.20学历 + 0.05时效
+  选定关注企业时：0.40·方向 + 0.25·技能 + 0.20·学历 + 0.10·企业 + 0.05·时效
+  未选关注企业时：0.45·方向 + 0.30·技能 + 0.20·学历 + 0.05·时效
 """
 import os
 import sys
@@ -19,6 +19,7 @@ from utils import (
     read_json, write_json, fingerprint, now_cn, load_config,
     display_profile, DEGREE_CN,
 )
+from deadline import judge as judge_deadline, deadline_tag
 
 
 # saturating 映射：命中 1 个关键词即给较高分（避免长词表稀释命中率）
@@ -44,6 +45,7 @@ DEGREE_TERMS = {
     2: ["硕士", "研究生"],
     3: ["博士", "博士后"],
 }
+DEGREE_CN = {"bachelor": "本科", "master": "硕士", "phd": "博士", "any": "不限"}
 
 
 def keyword_score(text, keywords):
@@ -54,7 +56,7 @@ def keyword_score(text, keywords):
 def job_degree_requirement(text):
     """识别岗位标注的学历门槛，返回等级；识别不到返回 0。
 
-    同时出现多个学历词时取最低值——硕士、博士均可应为硕士门槛。
+    同时出现多个学历词时取最低值——"硕士、博士均可"应为硕士门槛。
     """
     levels = {lvl for lvl, terms in DEGREE_TERMS.items()
               if any(t in text for t in terms)}
@@ -172,16 +174,34 @@ def main():
         write_json(os.path.join(BASE, "data", "jobs.json"), {
             "updated_at": now_cn().isoformat(),
             "profile": profile, "display": display_profile(cfg),
-            "count": 0, "jobs": [],
+            "count": 0, "expired_filtered": 0, "jobs": [],
         })
         return
 
     matched = []
     new_seen = list(seen)
+    expired = []          # 已过报名时间的，单独记账便于审计
+    today = now_cn().date()
+    filter_expired = match_cfg.get("filter_expired", True)
+    max_age_days = int(match_cfg.get("max_age_days", 120) or 0)
+
     for job in candidates:
         fp = fingerprint(job)
         if fp in seen:
             continue
+
+        # 报名时限：已过截止日 / 往年公告 / 公告过于陈旧的，一律不推送
+        if filter_expired:
+            verdict = judge_deadline(job, today, max_age_days)
+            if verdict["status"] == "expired":
+                job["expired_reason"] = verdict["reason"]
+                expired.append(job)
+                continue          # 不写入 seen，日后若有新批次仍可重新评估
+            job["deadline"] = (verdict["deadline"].isoformat()
+                               if verdict["deadline"] else job.get("deadline"))
+            job["days_left"] = verdict["days_left"]
+            job["deadline_tag"] = deadline_tag(job, today)
+
         score, detail = score_job(job, kw, major, degree, companies)
         if score >= match_cfg.get("min_score", 0.6):
             job["score"] = score
@@ -198,10 +218,17 @@ def main():
         "profile": profile,
         "display": display_profile(cfg),
         "count": len(matched),
+        "expired_filtered": len(expired),
         "jobs": matched[:50],
     })
     write_json(os.path.join(BASE, "data", "seen.json"), {"ids": new_seen[-5000:]})
+
     print(f"匹配完成：{len(matched)} 条达到阈值 → data/jobs.json")
+    if expired:
+        print(f"  已过滤 {len(expired)} 条过期岗位（报名已截止/往年公告）")
+        for j in expired[:5]:
+            print(f"    × {j.get('company','')} · {j.get('title','')} —— "
+                  f"{j.get('expired_reason','')}")
     print(f"  专业={major} 学历={DEGREE_CN.get(degree, degree)} "
           f"关注企业={companies or '未设置'}")
 
