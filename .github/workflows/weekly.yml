@@ -1,4 +1,4 @@
-name: 招聘情报小助手 · 定时推送
+name: 求职小助手 1.0 · 定时巡航推送
 
 # 触发方式（每天一次，是否真正执行由 config.json 的 push.freq 决定）：
 #   - cron 为 UTC 时间，UTC 01:00 = 北京时间 09:00
@@ -28,7 +28,7 @@ jobs:
       - name: 安装依赖
         run: pip install -r requirements.txt
 
-      - name: 频度判断 → 采集 → 匹配 → 推送
+      - name: 频度判断 → 采集 → 核验 → 匹配 → 推送
         env:
           # 四个通道的密钥都传进去，脚本按 config.push.channel 选用其一
           WECOM_WEBHOOK: ${{ secrets.WECOM_WEBHOOK }}
