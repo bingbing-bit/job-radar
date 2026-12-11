@@ -1,11 +1,12 @@
-name: 招聘情报小助手 · 每周推送
+name: 招聘情报小助手 · 定时推送
 
-# 触发方式：
-# - schedule：定时触发（cron 为 UTC，北京时间周一 09:00 = UTC 周一 01:00）
-# - workflow_dispatch：手动点击运行，方便测试
+# 触发方式（每天一次，是否真正执行由 config.json 的 push.freq 决定）：
+#   - cron 为 UTC 时间，UTC 01:00 = 北京时间 09:00
+#   - 想改成每天/每周/每月，只需改 config.json，不用动这个文件
+#   - workflow_dispatch：手动点击运行，会忽略频度判断立即执行
 on:
   schedule:
-    - cron: '0 1 * * 1'
+    - cron: '0 1 * * *'
   workflow_dispatch:
 
 permissions:
@@ -27,9 +28,18 @@ jobs:
       - name: 安装依赖
         run: pip install -r requirements.txt
 
-      - name: 执行采集-匹配-推送
+      - name: 频度判断 → 采集 → 匹配 → 推送
         env:
+          # 四个通道的密钥都传进去，脚本按 config.push.channel 选用其一
           WECOM_WEBHOOK: ${{ secrets.WECOM_WEBHOOK }}
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
+          DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
         run: python scripts/run.py
 
       - name: 提交数据更新（供网页读取）
