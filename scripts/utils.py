@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""通用工具函数（含配置加载、频度判断、个人信息脱敏）"""
+"""通用工具函数"""
 import json
 import os
 import re
@@ -41,17 +41,20 @@ def fingerprint(job):
 # ---------------------------------------------------------------------------
 # 个人信息保护（合规兜底）
 #
-# 招聘公告详情页常带有 HR 姓名、手机号、邮箱。本工具的定位是只看岗位、
-# 不碰人，因此对任何进入数据链路的文本统一做脱敏处理：
+# 招聘公告详情页常带有 HR 姓名、手机号、邮箱。本工具的定位是"只看岗位、
+# 不碰人"，因此对任何进入数据链路的文本统一做脱敏处理：
 #   - 采集阶段：标题脱敏后才写入 raw_jobs.json
-#   - 将来若扩展详情页解析，同样必须经过 scrub_personal_info()
+#   - 详情页核验：只提取日期字段，正文不入库
+#
+# 这既是《个人信息保护法》最小必要原则的落地，也避免公开仓库意外泄露
+# 他人个人信息（本仓库为公开仓库，data/*.json 对外可见）。
 # ---------------------------------------------------------------------------
 RE_IDCARD = re.compile(
     r"(?<!\d)[1-9]\d{5}(?:19|20)\d{2}(?:0[1-9]|1[0-2])"
     r"(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx](?!\d)"
 )
 RE_MOBILE = re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")
-RE_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w.]+)+")
+RE_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
 
 def contains_personal_info(text):
@@ -85,7 +88,15 @@ DEFAULT_CONFIG = {
         "day_of_month": 1,
         "hour": 9,
     },
-    "match": {"min_score": 0.6, "respect_robots": True, "exclude_companies": []},
+    "match": {
+        "min_score": 0.6,
+        "respect_robots": True,
+        "exclude_companies": [],
+        "filter_expired": True,
+        "max_age_days": 120,
+        "check_detail": True,
+        "detail_max": 15,
+    },
 }
 
 
@@ -119,6 +130,10 @@ def load_config(path):
                 "min_score": raw.get("min_score", 0.6),
                 "respect_robots": raw.get("respect_robots", True),
                 "exclude_companies": raw.get("exclude_companies", []),
+                "filter_expired": raw.get("filter_expired", True),
+                "max_age_days": raw.get("max_age_days", 120),
+                "check_detail": raw.get("check_detail", True),
+                "detail_max": raw.get("detail_max", 15),
             },
         }
 
@@ -192,6 +207,7 @@ def display_profile(cfg):
         "channel": CHANNEL_CN.get(push_cfg.get("channel"), push_cfg.get("channel", "")),
         "freq": freq_text(push_cfg),
     }
+
 
 
 def freq_text(push_cfg):

@@ -2,16 +2,17 @@
 # -*- coding: utf-8 -*-
 """
 采集器：从 sources.json 中配置的官方 URL 抓取公告/岗位标题，
-提取标题 + 链接，输出原始候选到 data/raw_jobs.json。
+提取"标题 + 链接 + 时间线索"，输出原始候选到 data/raw_jobs.json。
 
 合规设计（本文件的每条都真实生效，不是口号）：
 1. robots.txt 实检：请求前先读取目标站点的 robots.txt，
    被禁止则整个源直接跳过，不做任何绕过。
 2. 如实标识身份：User-Agent 明示本工具名称与用途，不伪装成浏览器。
    若某站点因此拒绝访问，视为其真实意愿，尊重并跳过。
-3. 个人信息零采集：进入数据链路的文本统一经 scrub_personal_info() 脱敏。
+3. 个人信息零采集：进入数据链路的文本统一经 scrub_personal_info() 脱敏，
+   手机号 / 邮箱 / 身份证号一律替换为占位符。
 4. 低频串行：单线程、每条之间随机间隔 0.6~1.4 秒，不做并发压站。
-5. 只取标题与链接，不抓取、不存储正文内容（规避著作权风险）。
+5. 只取列表页的标题与链接，不存正文内容（规避著作权风险）。
 6. 任一步异常降级跳过，不让单个源拖垮全流程。
 """
 import os
@@ -33,9 +34,10 @@ from utils import (
     scrub_personal_info,
     load_config,
 )
+from deadline import guess_deadline, guess_published
 
 # 如实标识：产品名 + 用途 + 可追溯地址。不伪装浏览器。
-UA = ("JobRadar/1.0 (personal job-search assistant; "
+UA = ("JobHelper/1.0 (personal job-search assistant; "
       "https://github.com/bingbing-bit/job-radar)")
 
 HEADERS = {
@@ -101,9 +103,36 @@ def robots_allows(url, timeout=10):
     return rp.can_fetch(UA, url)
 
 
+def _sibling_text(tag, title, limit=300):
+    """取条目所在行的文本（列表页右侧通常有一列发布日期）。
+
+    返回去掉标题后的剩余文本；过长说明定位到了外层容器，放弃。
+    """
+    for name in ("li", "tr", "dd", "div"):
+        parent = tag.find_parent(name)
+        if parent is None:
+            continue
+        text = clean_text(parent.get_text(" ", strip=True))
+        if not text or len(text) > limit:
+            continue
+        if title and title in text:
+            rest = clean_text(text.replace(title, " ", 1))
+            if rest:
+                return rest
+        elif text != title:
+            return text
+    return ""
+
+
 def parse_announcements(html, base_url, hints, limit=30):
-    """从 HTML 中提取包含招聘意向关键词的链接文本（仅标题 + 链接）。"""
+    """从 HTML 中提取包含招聘意向关键词的链接文本（仅标题 + 链接）。
+
+    附带两个时间字段，供报名时限过滤使用：
+      deadline  —— 标题或同行文本里能确认的报名截止日
+      list_date —— 列表页展示的发布日期（用于判定陈旧公告）
+    """
     soup = BeautifulSoup(html, "lxml")
+    today = now_cn().date()
     results = []
     for a in soup.find_all("a", href=True):
         # 脱敏：标题里若混入手机号/邮箱，先替换再入库
@@ -115,7 +144,25 @@ def parse_announcements(html, base_url, hints, limit=30):
         href = urljoin(base_url, a["href"])
         if not href.startswith("http"):
             continue
-        results.append({"title": text, "url": href})
+
+        deadline = guess_deadline(text, today)
+        list_date = None
+        # 标题里没有报名时间时，看同行文本：有"截止"字样优先当截止日，
+        # 否则把同行日期当发布日期
+        if not deadline:
+            rest = _sibling_text(a, text)
+            if rest:
+                if any(w in rest for w in ("截止", "截至")):
+                    deadline = guess_deadline(rest, today)
+                if not deadline:
+                    list_date = guess_published(rest, today)
+
+        results.append({
+            "title": text,
+            "url": href,
+            "deadline": deadline.isoformat() if deadline else None,
+            "list_date": list_date.isoformat() if list_date else None,
+        })
         if len(results) >= limit:
             break
     # 去重
