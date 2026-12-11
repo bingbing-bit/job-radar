@@ -1,270 +1,357 @@
 {
-  "fetched_at": "2026-12-11T15:59:03.387822+08:00",
+  "fetched_at": "2026-12-11T18:02:01.312994+08:00",
   "count": 33,
   "jobs": [
     {
       "title": "专题：2025年中央企业校园招聘",
       "url": "http://www.sasac.gov.cn/n4470048/n29955503/n31577349/index.html",
+      "deadline": null,
+      "list_date": null,
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430775+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752583+08:00"
     },
     {
       "title": "国务院国资委委属单位2026年面向社会公开招聘公告",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c35714069/content.html",
+      "deadline": null,
+      "list_date": "2026-07-31",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430790+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752595+08:00"
     },
     {
       "title": "中国有研所属有研鼎盛投资发展有限公司公开招聘",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36311013/content.html",
+      "deadline": "2026-12-20",
+      "list_date": "2026-12-08",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430793+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752600+08:00",
+      "deadline_from": "详情页"
     },
     {
       "title": "国务院国资委委属事业单位2026年度公开招聘公告",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c35428690/content.html",
+      "deadline": null,
+      "list_date": "2026-05-14",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430796+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752603+08:00"
     },
     {
       "title": "中国一汽2027全球博士招聘正式启动",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36294960/content.html",
+      "deadline": null,
+      "list_date": "2026-12-07",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430798+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752606+08:00",
+      "detail_note": "详情页未写明报名时间"
     },
     {
       "title": "中国诚通控股集团有限公司招聘",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36273764/content.html",
+      "deadline": null,
+      "list_date": "2026-12-03",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430800+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752609+08:00",
+      "detail_note": "详情页未写明报名时间"
     },
     {
       "title": "中国融通集团2026年社会招聘",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36256596/content.html",
+      "deadline": null,
+      "list_date": "2026-11-30",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430803+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752612+08:00",
+      "detail_note": "详情页未写明报名时间"
     },
     {
       "title": "中国建材集团有限公司总部招聘公告",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36238371/content.html",
+      "deadline": "2026-11-29",
+      "list_date": "2026-11-24",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430805+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752615+08:00",
+      "deadline_from": "详情页"
     },
     {
       "title": "国家电网有限公司2027年第一批招聘高校毕业生公告",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36212308/content.html",
+      "deadline": null,
+      "list_date": "2026-11-19",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430807+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752617+08:00",
+      "detail_note": "详情页未写明报名时间"
     },
     {
       "title": "中国航空器材集团有限公司2027届校园招聘公告",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36176853/content.html",
+      "deadline": null,
+      "list_date": "2026-11-12",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430809+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752620+08:00",
+      "detail_note": "详情页未写明报名时间"
     },
     {
       "title": "中国物流所属华贸物流总会计师公开招聘",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36165273/content.html",
+      "deadline": null,
+      "list_date": "2026-11-10",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430811+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752623+08:00",
+      "detail_note": "详情页未写明报名时间"
     },
     {
       "title": "中国南方航空2027届“明珠优才管培生计划”招聘启动",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36148630/content.html",
+      "deadline": null,
+      "list_date": "2026-11-09",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430813+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752625+08:00",
+      "detail_note": "详情页未写明报名时间"
     },
     {
       "title": "沈阳飞机设计研究所2026年社会招聘启动",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36125967/content.html",
+      "deadline": null,
+      "list_date": "2026-11-06",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430815+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752628+08:00",
+      "detail_note": "详情页未写明报名时间"
     },
     {
       "title": "中国煤炭地质总局2027年度应届高校毕业生招聘公告",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36130336/content.html",
+      "deadline": null,
+      "list_date": "2026-11-05",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430817+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752631+08:00",
+      "detail_note": "详情页未写明报名时间"
     },
     {
       "title": "中国电气装备集团有限公司总部2026年社会招聘公告",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36126081/content.html",
+      "deadline": null,
+      "list_date": "2026-11-04",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430819+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752633+08:00",
+      "detail_note": "详情页未写明报名时间"
     },
     {
       "title": "国家数据集团2026年社会招聘和2027届秋季校园招聘正式启动",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36126149/content.html",
+      "deadline": null,
+      "list_date": "2026-11-03",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430821+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752636+08:00",
+      "detail_note": "详情页未写明报名时间"
     },
     {
       "title": "中国农业发展集团有限公司2027届校园招聘公告",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36108870/content.html",
+      "deadline": null,
+      "list_date": "2026-11-02",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430823+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752638+08:00",
+      "detail_note": "详情页未写明报名时间"
     },
     {
       "title": "中国物流所属广西公司社会招聘公告",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36078063/content.html",
+      "deadline": null,
+      "list_date": "2026-10-22",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430825+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752641+08:00",
+      "detail_note": "详情页未写明报名时间"
     },
     {
       "title": "中国南方电网有限责任公司2027年校园招聘公告",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36075409/content.html",
+      "deadline": null,
+      "list_date": "2026-10-21",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430830+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752644+08:00"
     },
     {
       "title": "航空工业下属中国飞机强度研究所2027届校园招聘正式启动",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36076038/content.html",
+      "deadline": null,
+      "list_date": "2026-10-21",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430832+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752646+08:00"
     },
     {
       "title": "中电信数智科技有限公司2027校园招聘正式启动",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36074834/content.html",
+      "deadline": null,
+      "list_date": "2026-10-21",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430834+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752649+08:00"
     },
     {
       "title": "航空工业集团下属企业招聘2027届校园招聘启动",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36064990/content.html",
+      "deadline": null,
+      "list_date": "2026-10-19",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430836+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752652+08:00"
     },
     {
       "title": "海南港航控股有限公司2027届校园招聘",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36064971/content.html",
+      "deadline": null,
+      "list_date": "2026-10-19",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430838+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752654+08:00"
     },
     {
       "title": "中国建研院2027校园招聘启动",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36058707/content.html",
+      "deadline": null,
+      "list_date": "2026-10-15",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430840+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752657+08:00"
     },
     {
       "title": "天翼数字生活公司2027届校园招聘正式启动",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36053602/content.html",
+      "deadline": null,
+      "list_date": "2026-10-14",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430842+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752659+08:00"
     },
     {
       "title": "航空工业集团下属企业招聘",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36049782/content.html",
+      "deadline": null,
+      "list_date": "2026-10-13",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430844+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752662+08:00"
     },
     {
       "title": "中国海油2027届校园招聘启动",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36034794/content.html",
+      "deadline": null,
+      "list_date": "2026-10-09",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430846+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752665+08:00"
     },
     {
       "title": "航空工业集团下属企业招聘",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36034700/content.html",
+      "deadline": null,
+      "list_date": "2026-10-09",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430849+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752667+08:00"
     },
     {
       "title": "中国绿发2027年校园招聘正式启动",
       "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36002519/content.html",
+      "deadline": null,
+      "list_date": "2026-10-08",
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-11T15:58:38.430851+08:00"
+      "fetched_at": "2026-12-11T18:01:46.752670+08:00"
     },
     {
       "title": "事业单位公开招聘",
       "url": "http://job.mohrss.gov.cn/cjobs/institution/listInstitution",
+      "deadline": null,
+      "list_date": null,
       "company": "中国公共招聘网",
       "direction": "shengkao",
       "source_url": "http://job.mohrss.gov.cn",
-      "fetched_at": "2026-12-11T15:58:44.893945+08:00"
+      "fetched_at": "2026-12-11T18:01:54.837231+08:00"
     },
     {
       "title": "重点行业重点企业招聘专栏",
       "url": "http://job.mohrss.gov.cn/zdhy/index.jhtml",
+      "deadline": null,
+      "list_date": null,
       "company": "中国公共招聘网",
       "direction": "shengkao",
       "source_url": "http://job.mohrss.gov.cn",
-      "fetched_at": "2026-12-11T15:58:44.893958+08:00"
+      "fetched_at": "2026-12-11T18:01:54.837241+08:00"
     },
     {
       "title": "名企招聘信息",
       "url": "http://job.mohrss.gov.cn/zdqyzpxx/index.jhtml",
+      "deadline": null,
+      "list_date": null,
       "company": "中国公共招聘网",
       "direction": "shengkao",
       "source_url": "http://job.mohrss.gov.cn",
-      "fetched_at": "2026-12-11T15:58:44.893961+08:00"
+      "fetched_at": "2026-12-11T18:01:54.837245+08:00"
     },
     {
       "title": "制造业招聘专区",
       "url": "http://job.mohrss.gov.cn/cjobs/lkysudiZ?pageNo=1&GJ=&job=",
+      "deadline": null,
+      "list_date": null,
       "company": "中国公共招聘网",
       "direction": "shengkao",
       "source_url": "http://job.mohrss.gov.cn",
-      "fetched_at": "2026-12-11T15:58:44.893964+08:00"
+      "fetched_at": "2026-12-11T18:01:54.837248+08:00"
+    }
+  ],
+  "skipped": [
+    {
+      "name": "高校人才网",
+      "reason": "页面获取失败"
     }
   ]
 }
