@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>招聘情报小助手 · 岗位看板</title>
+<title>求职小助手 1.0 · 岗位看板</title>
 <style>
   :root{--bg:#0b1220;--card:#152039;--line:#26365a;--txt:#e8eefc;--sub:#9fb0d0;--muted:#7186ad;--cyan:#38e0d0;--blue:#5b9dff;--amber:#ffc46b}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -36,6 +36,10 @@
   .s-high{color:#ff6b6b;background:rgba(255,107,107,.12)}
   .s-mid{color:#6aa9ff;background:rgba(106,169,255,.12)}
   .s-low{color:#4ade80;background:rgba(74,222,128,.12)}
+  .ddl{font-size:11px;padding:2px 8px;border-radius:5px;margin-left:8px;
+    color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+  .ddl.soon{color:var(--amber);border-color:rgba(255,196,107,.4);background:rgba(255,196,107,.08)}
+  .hidden-note{font-size:12px;color:var(--muted);margin-top:18px;text-align:center}
   .empty{background:var(--card);border:1px dashed var(--line);border-radius:13px;padding:40px;text-align:center;color:var(--muted);font-size:13px}
   footer{margin-top:40px;text-align:center;color:var(--muted);font-size:11px;line-height:1.9}
 </style>
@@ -44,8 +48,8 @@
 <div class="wrap">
   <div class="hero">
     <span class="badge" id="badge">LIVE · 自动更新</span>
-    <h1>招聘情报<span class="g">小助手</span></h1>
-    <p class="lead">按你的画像自动巡航官方招聘渠道，筛选匹配岗位，并按设定频度推送。</p>
+    <h1>求职<span class="g">小助手</span> <span style="font-size:14px;color:var(--muted);font-weight:600;vertical-align:middle">1.0</span></h1>
+    <p class="lead">按你的画像自动巡航官方招聘渠道，只推还来得及报名的岗位，并按设定频度送达。</p>
     <a class="cfgbtn" href="./builder.html">⚙ 修改我的画像 →</a>
     <div class="meta" id="meta">数据加载中…</div>
   </div>
@@ -56,7 +60,8 @@
 
   <footer>
     岗位信息以官方渠道实时发布为准 · 投递前请核对<br>
-    采集遵循 robots.txt · 不采集个人信息 · 由 GitHub Actions 自动生成
+    已过报名时间的岗位自动隐藏 · 采集遵循 robots.txt · 不采集个人信息<br>
+    由 GitHub Actions 自动生成
   </footer>
 </div>
 
@@ -74,12 +79,21 @@ function esc(s){
   return String(s||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 }
 
+// 报名时限：浏览器端再算一次，页面停留多日也不会把过期岗位当成可投
+const TODAY = (()=>{ const d=new Date(); d.setHours(0,0,0,0); return d; })();
+function ddlOf(j){
+  if(!j.deadline) return null;
+  const d = new Date(j.deadline + 'T00:00:00');
+  if(isNaN(d.getTime())) return null;
+  const left = Math.round((d - TODAY) / 86400000);
+  if(left < 0) return {left, text:'已截止'};
+  return {left, text: left<=3 ? '⏰ 剩 '+left+' 天' : '截止 '+(d.getMonth()+1)+'-'+d.getDate()};
+}
+
 function render(){
   loadJSON(DATA_PATH).then(data=>{
     const d = data.display || {};
     document.getElementById('badge').textContent = 'LIVE · ' + (d.freq || '自动更新');
-    document.getElementById('meta').textContent =
-      '最近更新：' + (data.updated_at || '未知') + ' · 匹配岗位 ' + (data.count || 0) + ' 个';
 
     const chips = [];
     if(d.major) chips.push('专业 <b>'+esc(d.major)+'</b>');
@@ -90,10 +104,18 @@ function render(){
     document.getElementById('toolbar').innerHTML =
       chips.map(c=>'<span class="chip">'+c+'</span>').join('');
 
-    const jobs = data.jobs || [];
+    const all = data.jobs || [];
+    // 已过报名时间的不展示——这是硬规则，看板与推送保持一致
+    const jobs = all.filter(j=>{ const x = ddlOf(j); return !x || x.left >= 0; });
+    const hidden = all.length - jobs.length + (data.expired_filtered || 0);
+
+    document.getElementById('meta').textContent =
+      '最近更新：' + (data.updated_at || '未知') + ' · 可报名 ' + jobs.length + ' 个' +
+      (hidden ? ' · 已过滤 ' + hidden + ' 个过期' : '');
+
     const box = document.getElementById('content');
     if(!jobs.length){
-      box.innerHTML = '<div class="empty">暂无匹配岗位。<br>定时任务运行后，或到 Actions 手动 Run 一次，这里就会出现结果。</div>';
+      box.innerHTML = '<div class="empty">暂无还能报名的匹配岗位。<br>定时任务运行后，或到 Actions 手动 Run 一次，这里就会出现结果。</div>';
       return;
     }
 
@@ -105,16 +127,21 @@ function render(){
       html += '<div class="group"><div class="gtitle">'+label+' · '+arr.length+'</div>';
       arr.forEach(j=>{
         const isNote = (j.score_detail||{}).备注 === '综合公告';
+        const dd = ddlOf(j);
         html += '<div class="job"><div class="jc">'+
           '<div class="jt">'+(isNote?'<span class="tagN">综合公告</span>':'')+
             '<a href="'+esc(j.url)+'" target="_blank" rel="noopener">'+
-            esc(j.company)+' · '+esc(j.title)+'</a></div>'+
+            esc(j.company)+' · '+esc(j.title)+'</a>'+
+            (dd?'<span class="ddl'+(dd.left<=3?' soon':'')+'">'+esc(dd.text)+'</span>':'')+
+          '</div>'+
           '<div class="jm">'+esc(j.reason||'')+
             ((j.fetched_at)?' · '+(j.fetched_at||'').slice(0,10):'')+'</div>'+
           '</div><span class="score s-'+key+'">'+j.score+'</span></div>';
       });
       html += '</div>';
     });
+    if(hidden) html += '<div class="hidden-note">本次已过滤 '+hidden+
+      ' 个报名已截止的岗位（不再推送）</div>';
     box.innerHTML = html;
   }).catch(e=>{
     document.getElementById('content').innerHTML =
