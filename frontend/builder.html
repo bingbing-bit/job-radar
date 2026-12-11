@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>招聘情报小助手 · 画像配置生成器</title>
+<title>求职小助手 1.0 · 画像配置生成器</title>
 <style>
   :root{
     --bg:#0b1220;--card:#152039;--card2:#1a2743;--line:#26365a;
@@ -87,11 +87,12 @@
 <div class="wrap">
   <div class="hero">
     <span class="badge">配置生成器 · 勾完即得 config.json</span>
-    <h1>招聘情报<span class="g">小助手</span> · 画像配置</h1>
-    <p class="lead">按你的情况勾选，右侧自动生成配置文件。把它替换到仓库里，下次定时任务就按新的画像跑——不需要改任何代码。</p>
+    <h1>求职<span class="g">小助手</span> <span style="font-size:14px;color:var(--muted);font-weight:600;vertical-align:middle">1.0</span> · 画像配置</h1>
+    <p class="lead">按你的情况勾选，右侧自动生成配置文件。把它替换到仓库里，下次定时任务就按新的画像跑——不需要改任何代码。已过报名时间的岗位默认不推送。</p>
   </div>
 
   <div class="layout">
+    <!-- 左：配置 -->
     <div>
       <div class="panel">
         <div class="sec">
@@ -147,6 +148,18 @@
           <div class="hintline hint">越低推送越多但噪音大，越高越精准但可能漏掉</div>
           <input type="range" class="slider" id="minScore" min="0.5" max="0.85" step="0.01" value="0.6">
         </div>
+
+        <div class="sec">
+          <div class="lb">⏳ 报名时限</div>
+          <div class="hintline hint">招聘公告写了截止日期就按截止日判断；没写就按发布时间兜底。已过期的岗位不推送、也不上看板</div>
+          <div class="opts" id="expireOpts"></div>
+          <div class="row" id="ageField" style="margin-top:12px">
+            <div>
+              <div class="hint">公告最长时效（天）· 没写截止日期时生效</div>
+              <input type="number" id="maxAge" min="30" max="365" value="120">
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="panel">
@@ -160,6 +173,7 @@
       </div>
     </div>
 
+    <!-- 右：预览 -->
     <div class="preview">
       <div class="panel">
         <div class="phead">
@@ -176,7 +190,7 @@
   </div>
 
   <footer>
-    信息源与推送协议已核实 · 采集遵循 robots.txt · 不采集个人信息 · 岗位以官方发布为准
+    信息源与推送协议已核实 · 已过报名时间的岗位自动剔除 · 采集遵循 robots.txt · 岗位以官方发布为准
   </footer>
 </div>
 <div class="toast" id="toast">已复制到剪贴板</div>
@@ -205,6 +219,11 @@ const CHANNELS = {
   dingtalk:{label:'钉钉'}, email:{label:'邮件'}
 };
 const FREQS = {daily:{label:'每天'}, weekly:{label:'每周'}, monthly:{label:'每月'}};
+const CHANNEL_SECRET = {
+  wecom:'WECOM_WEBHOOK', feishu:'FEISHU_WEBHOOK',
+  dingtalk:'DINGTALK_WEBHOOK（可选 DINGTALK_SECRET 加签）',
+  email:'SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS / MAIL_TO'
+};
 
 const state = {
   major:'cs', degree:'master',
@@ -212,7 +231,8 @@ const state = {
   companies:[], cities:[],
   channel:'wecom', freq:'weekly',
   weekday:1, day_of_month:1, hour:9,
-  min_score:0.6
+  min_score:0.6,
+  filter_expired:true, max_age_days:120
 };
 
 /* ---------- 渲染选项 ---------- */
@@ -245,6 +265,24 @@ function renderOpts(boxId, dict, isMulti, key){
       }
       renderOpts(boxId, dict, isMulti, key);
       renderFreqFields();
+      update();
+    };
+  });
+}
+
+/* ---------- 报名时限开关 ---------- */
+function renderExpireOpts(){
+  const box = document.getElementById('expireOpts');
+  const items = [['on','✅ 过滤已过报名时间（推荐）'],['off','全部推送，不按时限过滤']];
+  box.innerHTML = items.map(([k,l])=>{
+    const on = (k==='on') === state.filter_expired;
+    return `<div class="opt${on?' on':''}" data-k="${k}">${l}</div>`;
+  }).join('');
+  box.querySelectorAll('.opt').forEach(el=>{
+    el.onclick = ()=>{
+      state.filter_expired = el.dataset.k === 'on';
+      document.getElementById('ageField').style.display = state.filter_expired ? '' : 'none';
+      renderExpireOpts();
       update();
     };
   });
@@ -298,6 +336,8 @@ function buildConfig(){
     },
     match:{
       min_score: Number(state.min_score.toFixed(2)),
+      filter_expired: state.filter_expired,
+      max_age_days: state.max_age_days,
       respect_robots: true,
       exclude_companies: []
     }
@@ -359,6 +399,12 @@ renderOpts('dirOpts', DIRECTIONS, true, 'dirs');
 renderOpts('channelOpts', CHANNELS, false, 'channel');
 renderOpts('freqOpts', FREQS, false, 'freq');
 renderFreqFields();
+renderExpireOpts();
+const maxAgeEl = document.getElementById('maxAge');
+maxAgeEl.oninput = e=>{
+  state.max_age_days = Math.min(365, Math.max(30, +e.target.value || 120));
+  update();
+};
 update();
 </script>
 </body>
