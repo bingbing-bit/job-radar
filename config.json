@@ -1,10 +1,35 @@
 {
-  "major": "cs",
-  "major_label": "计算机 / 软件 / AI",
-  "directions": ["bigtech", "soe", "guokao", "shengkao", "rencai"],
-  "channel": "wecom",
-  "freq": "weekly",
-  "min_score": 0.6,
-  "city": [],
-  "exclude_companies": []
+  "_readme": "改这个文件就能换你的求职画像，不用动任何代码。改完提交，下次定时任务即生效。",
+
+  "profile": {
+    "_major": "专业代码：cs / ee / finance / engineering / liberal / medical",
+    "major": "cs",
+    "_degree": "学历：bachelor(本科) / master(硕士) / phd(博士) / any(不限)",
+    "degree": "master",
+    "graduation_year": "2027",
+    "cities": []
+  },
+
+  "focus": {
+    "_directions": "关注方向（可多选）：bigtech 大厂 / soe 央国企 / foreign 外企 / startup 创业 / institution 事业编 / guokao 国考 / shengkao 省考 / rencai 人才引进",
+    "directions": ["bigtech", "soe", "guokao", "shengkao", "rencai"],
+    "_companies": "重点关注企业或单位，命中会额外加分；留空则不启用该维度。例：[腾讯, 字节跳动, 国家电网]",
+    "companies": []
+  },
+
+  "push": {
+    "_channel": "推送通道：wecom 企业微信 / feishu 飞书 / dingtalk 钉钉 / email 邮件",
+    "channel": "wecom",
+    "_freq": "推送频度：daily 每天 / weekly 每周 / monthly 每月",
+    "freq": "weekly",
+    "weekday": 1,
+    "day_of_month": 1,
+    "hour": 9
+  },
+
+  "match": {
+    "min_score": 0.6,
+    "respect_robots": true,
+    "exclude_companies": []
+  }
 }
