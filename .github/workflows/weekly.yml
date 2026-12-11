@@ -4,8 +4,6 @@ name: 招聘情报小助手 · 每周推送
 # - schedule：定时触发（cron 为 UTC，北京时间周一 09:00 = UTC 周一 01:00）
 # - workflow_dispatch：手动点击运行，方便测试
 on:
-  push:
-    branches: [main]
   schedule:
     - cron: '0 1 * * 1'
   workflow_dispatch:
