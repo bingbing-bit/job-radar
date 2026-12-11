@@ -28,6 +28,14 @@
   },
 
   "match": {
+    "_filter_expired": "是否过滤已过报名时间的岗位：true 只推还能报名的（推荐）",
+    "filter_expired": true,
+    "_max_age_days": "公告没写截止日期时，发布超过多少天就不再推送；0 表示不限制",
+    "max_age_days": 120,
+    "_check_detail": "标题看不出截止日时，是否去公告详情页确认报名时间（只取日期，不存正文）",
+    "check_detail": true,
+    "_detail_max": "每轮最多核验多少条详情页，控制请求量",
+    "detail_max": 15,
     "min_score": 0.6,
     "respect_robots": true,
     "exclude_companies": []
