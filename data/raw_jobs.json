@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-14T23:22:17.370842+08:00",
+  "fetched_at": "2026-12-21T15:00:31.988950+08:00",
   "count": 60,
   "jobs": [
     {
@@ -10,7 +10,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774160+08:00"
+      "fetched_at": "2026-12-21T14:58:54.071626+08:00"
     },
     {
       "title": "国务院国资委委属单位2026年面向社会公开招聘公告",
@@ -20,18 +20,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774171+08:00"
-    },
-    {
-      "title": "中国有研所属有研鼎盛投资发展有限公司公开招聘",
-      "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36311013/content.html",
-      "deadline": "2026-12-20",
-      "list_date": "2026-12-08",
-      "company": "国务院国资委-人事招聘",
-      "direction": "soe",
-      "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774174+08:00",
-      "deadline_from": "详情页(缓存)"
+      "fetched_at": "2026-12-21T14:58:54.071638+08:00"
     },
     {
       "title": "国务院国资委委属事业单位2026年度公开招聘公告",
@@ -41,7 +30,40 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774176+08:00"
+      "fetched_at": "2026-12-21T14:58:54.071642+08:00"
+    },
+    {
+      "title": "中国航空研究院/航空工业智航院2027届校园招聘正式启动",
+      "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36372555/content.html",
+      "deadline": null,
+      "list_date": "2026-12-21",
+      "company": "国务院国资委-人事招聘",
+      "direction": "soe",
+      "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
+      "fetched_at": "2026-12-21T14:58:54.071645+08:00",
+      "detail_note": "详情页未写明报名时间"
+    },
+    {
+      "title": "中国融通集团2026年12月社会招聘公告",
+      "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36355146/content.html",
+      "deadline": null,
+      "list_date": "2026-12-16",
+      "company": "国务院国资委-人事招聘",
+      "direction": "soe",
+      "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
+      "fetched_at": "2026-12-21T14:58:54.071648+08:00",
+      "detail_note": "详情页未写明报名时间"
+    },
+    {
+      "title": "中国有研所属有研鼎盛投资发展有限公司公开招聘",
+      "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36311013/content.html",
+      "deadline": "2026-12-20",
+      "list_date": "2026-12-08",
+      "company": "国务院国资委-人事招聘",
+      "direction": "soe",
+      "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
+      "fetched_at": "2026-12-21T14:58:54.071651+08:00",
+      "deadline_from": "详情页(缓存)"
     },
     {
       "title": "中国一汽2027全球博士招聘正式启动",
@@ -51,7 +73,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774179+08:00",
+      "fetched_at": "2026-12-21T14:58:54.071654+08:00",
       "detail_note": "详情页未写明报名时间"
     },
     {
@@ -62,7 +84,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774181+08:00",
+      "fetched_at": "2026-12-21T14:58:54.071657+08:00",
       "detail_note": "详情页未写明报名时间"
     },
     {
@@ -73,7 +95,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774183+08:00",
+      "fetched_at": "2026-12-21T14:58:54.071659+08:00",
       "detail_note": "详情页未写明报名时间"
     },
     {
@@ -84,7 +106,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774186+08:00",
+      "fetched_at": "2026-12-21T14:58:54.071662+08:00",
       "deadline_from": "详情页(缓存)"
     },
     {
@@ -95,7 +117,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774188+08:00",
+      "fetched_at": "2026-12-21T14:58:54.071665+08:00",
       "detail_note": "详情页未写明报名时间"
     },
     {
@@ -106,7 +128,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774190+08:00",
+      "fetched_at": "2026-12-21T14:58:54.071667+08:00",
       "detail_note": "详情页未写明报名时间"
     },
     {
@@ -117,7 +139,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774192+08:00",
+      "fetched_at": "2026-12-21T14:58:54.071670+08:00",
       "detail_note": "详情页未写明报名时间"
     },
     {
@@ -128,7 +150,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774194+08:00",
+      "fetched_at": "2026-12-21T14:58:54.071673+08:00",
       "detail_note": "详情页未写明报名时间"
     },
     {
@@ -139,7 +161,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774196+08:00",
+      "fetched_at": "2026-12-21T14:58:54.071676+08:00",
       "detail_note": "详情页未写明报名时间"
     },
     {
@@ -150,7 +172,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774198+08:00",
+      "fetched_at": "2026-12-21T14:58:54.071679+08:00",
       "detail_note": "详情页未写明报名时间"
     },
     {
@@ -161,7 +183,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774200+08:00",
+      "fetched_at": "2026-12-21T14:58:54.071681+08:00",
       "detail_note": "详情页未写明报名时间"
     },
     {
@@ -172,7 +194,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774202+08:00",
+      "fetched_at": "2026-12-21T14:58:54.071684+08:00",
       "detail_note": "详情页未写明报名时间"
     },
     {
@@ -183,7 +205,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774204+08:00",
+      "fetched_at": "2026-12-21T14:58:54.071686+08:00",
       "detail_note": "详情页未写明报名时间"
     },
     {
@@ -194,7 +216,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774216+08:00",
+      "fetched_at": "2026-12-21T14:58:54.071689+08:00",
       "detail_note": "详情页未写明报名时间"
     },
     {
@@ -205,8 +227,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774218+08:00",
-      "detail_note": "详情页未写明报名时间"
+      "fetched_at": "2026-12-21T14:58:54.071691+08:00"
     },
     {
       "title": "航空工业下属中国飞机强度研究所2027届校园招聘正式启动",
@@ -216,8 +237,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774220+08:00",
-      "detail_note": "详情页未写明报名时间"
+      "fetched_at": "2026-12-21T14:58:54.071694+08:00"
     },
     {
       "title": "中电信数智科技有限公司2027校园招聘正式启动",
@@ -227,8 +247,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774222+08:00",
-      "detail_note": "详情页未写明报名时间"
+      "fetched_at": "2026-12-21T14:58:54.071696+08:00"
     },
     {
       "title": "航空工业集团下属企业招聘2027届校园招聘启动",
@@ -238,8 +257,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774224+08:00",
-      "detail_note": "详情页未写明报名时间"
+      "fetched_at": "2026-12-21T14:58:54.071699+08:00"
     },
     {
       "title": "海南港航控股有限公司2027届校园招聘",
@@ -249,8 +267,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774227+08:00",
-      "detail_note": "详情页未写明报名时间"
+      "fetched_at": "2026-12-21T14:58:54.071701+08:00"
     },
     {
       "title": "中国建研院2027校园招聘启动",
@@ -260,8 +277,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774228+08:00",
-      "detail_note": "详情页未写明报名时间"
+      "fetched_at": "2026-12-21T14:58:54.071704+08:00"
     },
     {
       "title": "天翼数字生活公司2027届校园招聘正式启动",
@@ -271,7 +287,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774230+08:00"
+      "fetched_at": "2026-12-21T14:58:54.071707+08:00"
     },
     {
       "title": "航空工业集团下属企业招聘",
@@ -281,7 +297,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774232+08:00"
+      "fetched_at": "2026-12-21T14:58:54.071709+08:00"
     },
     {
       "title": "中国海油2027届校园招聘启动",
@@ -291,27 +307,7 @@
       "company": "国务院国资委-人事招聘",
       "direction": "soe",
       "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774234+08:00"
-    },
-    {
-      "title": "航空工业集团下属企业招聘",
-      "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36034700/content.html",
-      "deadline": null,
-      "list_date": "2026-10-09",
-      "company": "国务院国资委-人事招聘",
-      "direction": "soe",
-      "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774236+08:00"
-    },
-    {
-      "title": "中国绿发2027年校园招聘正式启动",
-      "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36002519/content.html",
-      "deadline": null,
-      "list_date": "2026-10-08",
-      "company": "国务院国资委-人事招聘",
-      "direction": "soe",
-      "source_url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html",
-      "fetched_at": "2026-12-14T23:22:00.774239+08:00"
+      "fetched_at": "2026-12-21T14:58:54.071712+08:00"
     },
     {
       "title": "事业单位公开招聘",
@@ -321,7 +317,7 @@
       "company": "中国公共招聘网",
       "direction": "shengkao",
       "source_url": "http://job.mohrss.gov.cn",
-      "fetched_at": "2026-12-14T23:22:08.051257+08:00"
+      "fetched_at": "2026-12-21T15:00:19.650949+08:00"
     },
     {
       "title": "重点行业重点企业招聘专栏",
@@ -331,7 +327,7 @@
       "company": "中国公共招聘网",
       "direction": "shengkao",
       "source_url": "http://job.mohrss.gov.cn",
-      "fetched_at": "2026-12-14T23:22:08.051267+08:00"
+      "fetched_at": "2026-12-21T15:00:19.650960+08:00"
     },
     {
       "title": "名企招聘信息",
@@ -341,7 +337,7 @@
       "company": "中国公共招聘网",
       "direction": "shengkao",
       "source_url": "http://job.mohrss.gov.cn",
-      "fetched_at": "2026-12-14T23:22:08.051270+08:00"
+      "fetched_at": "2026-12-21T15:00:19.650963+08:00"
     },
     {
       "title": "制造业招聘专区",
@@ -351,7 +347,7 @@
       "company": "中国公共招聘网",
       "direction": "shengkao",
       "source_url": "http://job.mohrss.gov.cn",
-      "fetched_at": "2026-12-14T23:22:08.051273+08:00"
+      "fetched_at": "2026-12-21T15:00:19.650966+08:00"
     },
     {
       "title": "招聘会&引才活动",
@@ -361,7 +357,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426113+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276340+08:00"
     },
     {
       "title": "双一流院校人才招聘",
@@ -371,7 +367,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426126+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276352+08:00"
     },
     {
       "title": "本科院校人才招聘",
@@ -381,7 +377,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426130+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276356+08:00"
     },
     {
       "title": "高职高专人才招聘",
@@ -391,7 +387,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426132+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276359+08:00"
     },
     {
       "title": "党校（行政学院）人才招聘",
@@ -401,7 +397,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426134+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276362+08:00"
     },
     {
       "title": "博士人才引进",
@@ -411,7 +407,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426136+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276365+08:00"
     },
     {
       "title": "学科带头人、教授招聘",
@@ -421,7 +417,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426141+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276367+08:00"
     },
     {
       "title": "校长、院长、系主任、中高层干部招聘",
@@ -431,7 +427,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426143+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276370+08:00"
     },
     {
       "title": "教学科研人才招聘",
@@ -441,7 +437,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426145+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276372+08:00"
     },
     {
       "title": "教辅、行政、实验、助理人员招聘",
@@ -451,7 +447,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426147+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276375+08:00"
     },
     {
       "title": "中国科学院系统研究机构招聘",
@@ -461,7 +457,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426149+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276377+08:00"
     },
     {
       "title": "人文社科研究机构招聘",
@@ -471,7 +467,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426151+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276380+08:00"
     },
     {
       "title": "自然与应用科研机构招聘",
@@ -481,7 +477,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426153+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276382+08:00"
     },
     {
       "title": "企业研发机构招聘",
@@ -491,7 +487,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426154+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276385+08:00"
     },
     {
       "title": "机关与事业单位自主招聘",
@@ -501,7 +497,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426156+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276388+08:00"
     },
     {
       "title": "军队武警招聘",
@@ -511,7 +507,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426158+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276390+08:00"
     },
     {
       "title": "中小学自主招聘",
@@ -521,7 +517,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426160+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276393+08:00"
     },
     {
       "title": "职业学校、中专、技师学院招聘",
@@ -531,7 +527,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426163+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276395+08:00"
     },
     {
       "title": "幼儿园教师招聘",
@@ -541,7 +537,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426165+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276401+08:00"
     },
     {
       "title": "卫生系统统一招聘",
@@ -551,7 +547,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426167+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276404+08:00"
     },
     {
       "title": "医疗单位自主招聘",
@@ -561,7 +557,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426169+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276406+08:00"
     },
     {
       "title": "医卫院校（院系）招聘",
@@ -571,7 +567,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426171+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276409+08:00"
     },
     {
       "title": "知名企业招聘",
@@ -581,7 +577,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426173+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276412+08:00"
     },
     {
       "title": "国有（政府）企业招聘",
@@ -591,7 +587,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426175+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276415+08:00"
     },
     {
       "title": "金融机构招聘",
@@ -601,7 +597,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426177+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276417+08:00"
     },
     {
       "title": "中小创新型企业招聘",
@@ -611,7 +607,7 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426179+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276420+08:00"
     },
     {
       "title": "学术领军人才",
@@ -621,8 +617,13 @@
       "company": "高校人才网",
       "direction": "rencai",
       "source_url": "https://www.gaoxiaojob.com",
-      "fetched_at": "2026-12-14T23:22:13.426184+08:00"
+      "fetched_at": "2026-12-21T15:00:27.276422+08:00"
     }
   ],
-  "skipped": []
+  "skipped": [
+    {
+      "name": "国家公务员局",
+      "reason": "页面获取失败"
+    }
+  ]
 }
